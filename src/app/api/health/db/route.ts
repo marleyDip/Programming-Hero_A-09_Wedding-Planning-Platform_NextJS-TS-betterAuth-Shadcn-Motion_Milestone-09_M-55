@@ -1,9 +1,6 @@
 import { client, db } from "@/lib/mongodb";
 import { NextResponse } from "next/server";
 
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
-
 export async function GET() {
   try {
     await client.db("admin").command({ ping: 1 });
