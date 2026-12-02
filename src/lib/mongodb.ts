@@ -1,27 +1,4 @@
-import { attachDatabasePool } from "@vercel/functions";
 import { MongoClient } from "mongodb";
-
-const uri = process.env.MONGODB_URI as string;
-if (!uri) throw new Error("MONGODB_URI is not set");
-
-const g = globalThis as unknown as { _wedplanMongo?: MongoClient };
-
-if (!g._wedplanMongo) {
-  g._wedplanMongo = new MongoClient(uri, {
-    maxPoolSize: 10,
-    serverSelectionTimeoutMS: 15_000,
-    connectTimeoutMS: 15_000,
-  });
-
-  // Attach once, when the client is first created, so idle connections
-  // are closed cleanly before Vercel suspends the function instance.
-  attachDatabasePool(g._wedplanMongo);
-}
-
-export const client = g._wedplanMongo;
-export const db = client.db(process.env.DB_NAME ?? "wedding-planning-platform");
-
-/* import { MongoClient } from "mongodb";
 
 const uri = process.env.MONGODB_URI as string;
 if (!uri) throw new Error("MONGODB_URI is not set");
@@ -36,7 +13,7 @@ export const client =
     connectTimeoutMS: 15_000,
   }));
 
-export const db = client.db(process.env.DB_NAME ?? "wedding-planning-platform"); */
+export const db = client.db(process.env.DB_NAME ?? "wedding-planning-platform");
 
 /* const options = { maxPoolSize: 10, serverSelectionTimeoutMS: 8_000 };
 
@@ -80,6 +57,29 @@ if (process.env.NODE_ENV !== "production") {
 
 export const db = client.db();
 */
+
+/* import { attachDatabasePool } from "@vercel/functions";
+import { MongoClient } from "mongodb";
+
+const uri = process.env.MONGODB_URI as string;
+if (!uri) throw new Error("MONGODB_URI is not set");
+
+const g = globalThis as unknown as { _wedplanMongo?: MongoClient };
+
+if (!g._wedplanMongo) {
+  g._wedplanMongo = new MongoClient(uri, {
+    maxPoolSize: 10,
+    serverSelectionTimeoutMS: 15_000,
+    connectTimeoutMS: 15_000,
+  });
+
+  // Attach once, when the client is first created, so idle connections
+  // are closed cleanly before Vercel suspends the function instance.
+  attachDatabasePool(g._wedplanMongo);
+}
+
+export const client = g._wedplanMongo;
+export const db = client.db(process.env.DB_NAME ?? "wedding-planning-platform"); */
 
 /* This  gives error: "MongoClient must be connected before calling db()"
 
